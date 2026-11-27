@@ -28,6 +28,10 @@
             FontSize="18"
             Foreground="Gray"
             Margin="0,0,0,10" />
+        <TextBlock
+            Text="如果结果是小数 直接省略小数就行！"
+            Grid.Row="2"
+            />
 
         <TextBox
             x:Name="wen"
