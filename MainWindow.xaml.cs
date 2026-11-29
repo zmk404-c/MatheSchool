@@ -7,22 +7,45 @@ namespace MatheSchool
 {
     public partial class MainWindow : Window
     {
+        //定义一些验证变量
         static char fang1;
-        static int fang2;
-        static int fang3;
-        static int ii = 1;
+        static decimal fang2;
+        static decimal fang3;
+        static decimal ii = 1;
         static Random sui = new Random();
+        //初始化日志文件
         private string logPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "日志.txt");
+        //验证随机生成算式的可计算性
+        public int yanzhengsuanshi(char a,decimal b,decimal c)
+        {
+            int X ;
+            try    //遇事不决加错误处理 我也不知道为啥报错只好这样
+            {
+                //几个if屎
+                string x = $"{b / c}";
+                if (a == '/')
+                {
+                    if (int.TryParse(x, out int num)) return 0;
+                    else return 1;
+                }
+                else return 0;
+            }
+            catch
+            {
+                return 1;
+            }
+        }
+        //随机生成算式
         public string suanshishengcheng()
         {
             string x = "";
             char[] fang = { '+', '-', '*', '/' };
             while (true)
             {
-                int x1 = sui.Next(10);
+                decimal x1 = sui.Next(10);
                 char x2 = fang[sui.Next(fang.Length)];
-                int x3 = sui.Next(10);
-                if (x2 == '/' && x3 == 0) continue;
+                decimal x3 = sui.Next(10);
+                if ( yanzhengsuanshi(x2,x1,x3)==1 ) continue;
                 fang2 = x1;
                 fang1 = x2;
                 fang3 = x3;
@@ -31,7 +54,8 @@ namespace MatheSchool
                 return x;
             }
         }
-        public int yanzhengjiegou(char a)
+        //用于验证算式的方法
+        public decimal yanzhengjiegou(char a)
         {
             switch (a)
             {
@@ -42,6 +66,7 @@ namespace MatheSchool
             }
         }
         TextBlock suanshi = new TextBlock();
+        //主进程主要用于日志的写入和第一个算式的生成
         public MainWindow()
         {
             InitializeComponent();
@@ -57,14 +82,16 @@ namespace MatheSchool
             suanshi.Margin = new Thickness(0, 20, 0, 0);
             mathe.Children.Add(suanshi);
         }
+        //这段是ai帮我重构的 我也不知道啥意思 大概是输入框为空的时候按钮的状态设置为不能点
         private void wen_TextChanged(object sender, TextChangedEventArgs e)
         {
             yanzheng.IsEnabled = !string.IsNullOrWhiteSpace(wen.Text);
         }
+        //按钮点击的时候触发这个函数 用于验证输入框的内容正确
         private void yanzhengdaan(object sender, RoutedEventArgs e)
         {
             string daan = wen.Text.Trim();
-            if (int.TryParse(daan, out int jiegou))
+            if (decimal.TryParse(daan, out decimal jiegou))
             {
                 if (jiegou == yanzhengjiegou(fang1))
                 {
@@ -88,6 +115,7 @@ namespace MatheSchool
                 ii++;
             }
         }
+        //ai写的 我也不太清楚啥意思
         private void WriteLog(string msg)
         {
             try
