@@ -18,7 +18,6 @@ namespace MatheSchool
         //验证随机生成算式的可计算性
         public int yanzhengsuanshi(char a,decimal b,decimal c)
         {
-            int X ;
             try    //遇事不决加错误处理 我也不知道为啥报错只好这样
             {
                 //几个if屎
@@ -42,9 +41,9 @@ namespace MatheSchool
             char[] fang = { '+', '-', '*', '/' };
             while (true)
             {
-                decimal x1 = sui.Next(10);
+                decimal x1 = sui.Next(100);
                 char x2 = fang[sui.Next(fang.Length)];
-                decimal x3 = sui.Next(10);
+                decimal x3 = sui.Next(100);
                 if ( yanzhengsuanshi(x2,x1,x3)==1 ) continue;
                 fang2 = x1;
                 fang1 = x2;
